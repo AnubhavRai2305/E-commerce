@@ -11,22 +11,25 @@ function Product() {
       .then((data) => setProduct(data));
   }, [id]);
 
-  if (!product) return <p>Loading...</p>;
-
   const addToCart = async () => {
-    const res = await fetch('http://localhost:5000/add-to-cart', {
+    const res = await fetch('http://localhost:5000/addtocart', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: product.id }),
+      body: JSON.stringify({ productId: String(product.id), count: 1 }),
     });
     const data = await res.json();
-    alert(`Added to cart. Total count: ${data.count}`);
-  }
+    alert('Added to cart. Count: ' + data.item.count);
+  };
+
+  if (!product) return <p>Loading...</p>;
 
   return (
     <div>
       <Link to="/home" className="btn btn-outline-secondary mb-3">
         ← Back
+      </Link>
+      <Link to="/cart" className="btn btn-outline-primary mb-3 ms-2">
+        Cart
       </Link>
       <div className="row">
         <div className="col-md-5 text-center">
