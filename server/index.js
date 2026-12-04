@@ -7,7 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-await mongoose.connect('mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.13.0/shop');
+await mongoose.connect('mongodb+srv://anubhavraibatak_db_user:root@cluster0.w3pijcd.mongodb.net/');
 console.log('MongoDB connected');
 
 const cartSchema = new mongoose.Schema({
